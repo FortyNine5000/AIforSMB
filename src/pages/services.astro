@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const engagements = [
+  {
+    icon: '🔍',
+    title: 'Readiness Audit',
+    scope: 'Comprehensive assessment of your current finance stack, data quality, team capabilities, and AI readiness. Delivers a scored maturity assessment and a prioritized, actionable gap analysis.',
+    duration: '1–2 weeks',
+    price: '$2,500–$10K',
+    purpose: 'Productized entry point. Identifies exactly what to address before any tool investment — and typically uncovers issues that would have caused an implementation to fail.',
+  },
+  {
+    icon: '⚙️',
+    title: 'Build',
+    scope: 'End-to-end implementation: vendor-neutral tool selection, configuration, workflow design, dashboard creation, and handoff documentation. Structured around your actual use cases, not vendor demos.',
+    duration: '6–12 weeks',
+    price: '$25K–$75K',
+    purpose: 'Core implementation engagement. Every build generates documented before/after metrics that form the evidence base for future advisory work.',
+    highlight: true,
+  },
+  {
+    icon: '🔄',
+    title: 'Embed',
+    scope: 'Monthly retainer covering model tuning, team training, tool optimization, and strategic advisory as your business evolves. Includes regular reviews of AI tool ROI against documented benchmarks.',
+    duration: '3–12 months',
+    price: '$5K–$15K/mo',
+    purpose: 'Recurring partnership. Converts project-based ROI into compound, measurable improvement over time.',
+  },
+  {
+    icon: '🧭',
+    title: 'Fractional AI-FP&A Lead',
+    scope: 'Strategic leadership plus hands-on execution at 10–20 hours per week. Serves as your embedded AI finance partner — owning the roadmap, managing implementations, and developing internal capability.',
+    duration: '6–12+ months',
+    price: '$8K–$20K/mo',
+    purpose: 'The highest-commitment, highest-return engagement. Designed for companies actively transforming their finance function, not just deploying a tool.',
+  },
+];
+
+const productized = [
+  {
+    name: 'AI-FP&A Readiness Assessment',
+    description: 'Fixed-scope diagnostic with scored output across 8 dimensions of data and organizational readiness. Includes vendor-neutral tool recommendations calibrated to your actual maturity level.',
+    price: '$2,500–$5,000',
+    deliverable: 'Scored assessment + prioritized roadmap',
+  },
+  {
+    name: '90-Day FP&A AI Transformation Roadmap',
+    description: 'A complete strategic plan for your AI finance implementation: sequenced milestones, vendor-neutral tool recommendations, success metrics, and risk mitigation built in.',
+    price: '$10,000–$15,000',
+    deliverable: 'Written roadmap + stakeholder presentation',
+  },
+  {
+    name: 'CFO Dashboard-in-a-Day Workshop',
+    description: 'A half-day intensive that builds a complete financial dashboard for your business — connected to live data, accessible to your CEO, and documented for the team.',
+    price: '$3,000–$5,000 per company',
+    deliverable: 'Live dashboard + documentation + training',
+  },
+  {
+    name: 'FP&A Template Library',
+    description: 'AI-enhanced forecasting models, driver-based budget templates, board deck frameworks, and variance commentary structures — all designed for companies under $50M revenue.',
+    price: '$200–$1,000 per set',
+    deliverable: 'Editable templates in Excel and Google Sheets',
+  },
+  {
+    name: 'Annual Finance AI Audit',
+    description: 'Yearly review of your AI tool ROI against documented baselines, identification of optimization opportunities, and a forward-looking roadmap for the next 12 months.',
+    price: '$5,000–$10,000',
+    deliverable: 'Audit report + optimization recommendations',
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="AI-powered FP&A advisory engagements for SMBs — from a fixed-scope Readiness Audit to a Fractional AI-FP&A Lead role. Vendor-neutral. Evidence-based. Practitioner-led."
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white py-20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+        Advisory built for the<br class="hidden sm:block" /> <span class="text-blue-400">SMB finance reality</span>
+      </h1>
+      <p class="text-lg text-slate-300 leading-relaxed">
+        Every engagement is structured to generate measurable ROI before the next step begins.
+        Start with a diagnostic. Build on evidence. No vendor sponsorship — ever.
+      </p>
+    </div>
+  </section>
+
+  <!-- Engagement ladder -->
+  <section class="py-20 px-4 sm:px-6 bg-slate-50" id="engagements">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">The engagement ladder</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">
+          Four engagement types that form a structured progression — each building on the last,
+          each designed to deliver clear value before the next begins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {engagements.map((e) => (
+          <ServiceCard {...e} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Readiness Audit anchor -->
+  <section class="py-20 px-4 sm:px-6 bg-white" id="audit">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-8 sm:p-10">
+        <div class="text-3xl mb-4" aria-hidden="true">🔍</div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">Start with the Readiness Audit</h2>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          The most common reason AI finance projects fail — 80% of them, according to FinTellect AI — is poor data quality
+          and organizational unreadiness. The Readiness Audit exists to tell you the truth before you invest in a platform.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          The audit covers eight dimensions: data infrastructure, chart of accounts consistency, historical data completeness,
+          system connectivity, workflow documentation, governance, access controls, and close cycle performance.
+          You receive a scored assessment, a gap-priority ranking, and a vendor-neutral roadmap.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          Fixed scope. Fixed deliverable. Completed in one to two weeks. The right starting point for any company
+          considering AI finance investment.
+        </p>
+        <a
+          href="mailto:hello@theaicfo.com?subject=Readiness%20Audit%20Inquiry"
+          class="inline-flex items-center px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
+        >
+          Inquire about an Audit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productized services -->
+  <section class="py-20 px-4 sm:px-6 bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Productized services</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">
+          Fixed-scope engagements with defined deliverables and transparent pricing.
+          Fast to start, clear on what you get.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {productized.map(({ name, description, price, deliverable }) => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <h3 class="font-bold text-slate-900 leading-snug">{name}</h3>
+              <span class="text-sm font-semibold text-blue-600 whitespace-nowrap">{price}</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">{description}</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2 7L5.5 10.5L12 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{deliverable}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing philosophy -->
+  <section class="py-16 px-4 sm:px-6 bg-white border-y border-slate-100">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">On pricing</h2>
+      <div class="space-y-4 text-slate-600 leading-relaxed text-sm">
+        <p>
+          Fractional CFO rates have established market anchors at $175–$450 per hour. Independent AI consulting runs $150–$500+
+          for senior specialists. The intersection of deep finance strategy expertise and practical AI implementation capability
+          is genuinely rare — and priced accordingly.
+        </p>
+        <p>
+          Every engagement is scoped with a specific outcome in mind. You will not receive a vague retainer that generates
+          activity without demonstrable results. Baseline metrics are documented before each engagement begins.
+          ROI is measured and reported at 90 and 180 days.
+        </p>
+        <p>
+          If an engagement is not the right fit, I will say so — and recommend what is. That includes recommending no engagement
+          at all when a company's data infrastructure is not ready. Honest advice is the only kind that generates referrals.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Ready to find out where you stand?"
+    subtext="The Readiness Audit is the right first step for any company considering AI finance investment. Fixed scope, clear deliverable, honest output."
+    ctaLabel="Inquire about a Readiness Audit"
+    ctaHref="mailto:hello@theaicfo.com?subject=Readiness%20Audit%20Inquiry"
+  />
+</BaseLayout>

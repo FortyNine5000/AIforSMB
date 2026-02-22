@@ -1,0 +1,45 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  scope: string;
+  duration: string;
+  price: string;
+  purpose: string;
+  highlight?: boolean;
+}
+
+const { icon, title, scope, duration, price, purpose, highlight = false } = Astro.props;
+---
+
+<div class={`rounded-2xl p-6 flex flex-col gap-4 border transition-shadow hover:shadow-md ${
+  highlight
+    ? 'bg-blue-600 border-blue-500 text-white'
+    : 'bg-white border-slate-200 text-slate-700'
+}`}>
+  <div class="text-3xl" aria-hidden="true">{icon}</div>
+
+  <div>
+    <h3 class={`text-lg font-bold mb-1 ${highlight ? 'text-white' : 'text-slate-900'}`}>
+      {title}
+    </h3>
+    <p class={`text-sm leading-relaxed ${highlight ? 'text-blue-100' : 'text-slate-500'}`}>
+      {scope}
+    </p>
+  </div>
+
+  <dl class={`grid grid-cols-2 gap-3 text-sm pt-3 border-t ${highlight ? 'border-blue-500' : 'border-slate-100'}`}>
+    <div>
+      <dt class={`text-xs font-semibold uppercase tracking-wide mb-0.5 ${highlight ? 'text-blue-200' : 'text-slate-400'}`}>Duration</dt>
+      <dd class={`font-medium ${highlight ? 'text-white' : 'text-slate-800'}`}>{duration}</dd>
+    </div>
+    <div>
+      <dt class={`text-xs font-semibold uppercase tracking-wide mb-0.5 ${highlight ? 'text-blue-200' : 'text-slate-400'}`}>Investment</dt>
+      <dd class={`font-medium ${highlight ? 'text-white' : 'text-slate-800'}`}>{price}</dd>
+    </div>
+  </dl>
+
+  <p class={`text-xs leading-relaxed ${highlight ? 'text-blue-100' : 'text-slate-500'}`}>
+    {purpose}
+  </p>
+</div>

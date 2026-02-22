@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const beliefs = [
+  {
+    icon: '🔬',
+    title: 'Honest about AI limits',
+    body: 'AI amplifies whatever data quality and process design you start with. A tool that costs $50,000 per year produces garbage outputs on garbage data. Most AI finance projects fail because of this — not because the AI does not work. I tell clients what AI can and cannot do before they buy anything.',
+  },
+  {
+    icon: '⚖️',
+    title: 'Vendor-neutral by design',
+    body: 'Datarails, Cube, Mosaic, and Jirav are all credible tools for specific use cases. None of them can credibly recommend each other. I have no financial relationship with any vendor. My recommendations are determined by your actual situation, not by partnership agreements or referral fees.',
+  },
+  {
+    icon: '🗂️',
+    title: 'Data before tools',
+    body: '88% of spreadsheets contain errors. 49% of CFOs report being blocked from decisions by poor data quality. The most expensive mistake in AI finance implementation is buying a sophisticated tool before the data is ready to support it. The data readiness work is unglamorous, undervalued, and more important than any tool selection.',
+  },
+];
+
+const contrarian = [
+  {
+    claim: 'Most SMBs need less AI, not more — they need clean data first.',
+    evidence: '80% of AI finance project failures stem from poor data quality. Organizations treating data as a product are 7x more likely to deploy AI at scale.',
+  },
+  {
+    claim: 'Your $50K/year FP&A tool is only as good as your $0 data governance strategy.',
+    evidence: 'The bottleneck is almost never the software. It is the inconsistent chart of accounts, the missing historical data, and the process no one has documented.',
+  },
+  {
+    claim: 'AI-generated financial analysis is systematically biased — and the industry is not talking about it.',
+    evidence: 'Harvard Business School research found that LLMs prefer technology stocks and large-cap investments, exhibiting confirmation bias that persists under counter-evidence.',
+  },
+  {
+    claim: 'The fractional CFO model is broken without AI — and AI without a fractional CFO is useless.',
+    evidence: 'Both are necessary complements, not substitutes. The tool without the strategic judgment produces fast, confident, wrong outputs. The strategist without the tools spends 45% of their time on data collection instead of analysis.',
+  },
+  {
+    claim: 'The biggest risk in AI finance is automating chaos.',
+    evidence: 'RAND Corporation documents that automating poorly understood processes is the most common AI implementation failure mode. Speed without clarity makes the problem worse.',
+  },
+  {
+    claim: 'Human expertise in finance is underrated, not overrated.',
+    evidence: '"AI is overrated because humans are underrated. People do not recognize how versatile, talented, multifaceted human capabilities are." — Nobel laureate economist Daron Acemoglu.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="The AI CFO is a vendor-neutral AI + FP&A advisory practice built for SMBs. Learn about the practitioner perspective, core beliefs, and the evidence behind the approach."
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white py-20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+        The practice behind<br class="hidden sm:block" />
+        <span class="text-blue-400">The AI CFO</span>
+      </h1>
+      <p class="text-lg text-slate-300 leading-relaxed">
+        The intersection of AI and financial planning for small and mid-sized businesses is one of the most underserved spaces
+        in B2B finance. No individual thought leader, Big 4 firm, or SaaS vendor currently owns it with authority.
+        This practice exists to fill that gap.
+      </p>
+    </div>
+  </section>
+
+  <!-- Founder section -->
+  <section class="py-20 px-4 sm:px-6 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6">The practitioner perspective</h2>
+      <div class="space-y-5 text-slate-600 leading-relaxed">
+        <p>
+          After more than a decade working at the intersection of strategic finance and high-growth operating environments,
+          one pattern became clear: the tools and frameworks that define enterprise finance — sophisticated forecasting models,
+          AI-driven analytics, driver-based planning — are almost entirely inaccessible to the companies that need them most.
+        </p>
+        <p>
+          Small and mid-sized businesses with $1M–$100M in revenue represent the vast majority of the economy. They face the
+          same fundamental FP&A challenges as large enterprises — forecast accuracy, close cycle inefficiency, scenario modeling
+          gaps, board reporting overhead — but with a fraction of the budget, headcount, and institutional knowledge.
+        </p>
+        <p>
+          At the same time, AI has materially changed what is possible in finance. Predictive forecasting now shows 30–40%
+          accuracy improvements versus traditional methods. Automated reconciliation can compress a 15-day close to 5 days.
+          Natural language querying lets a CEO ask financial questions without a finance analyst in the room.
+        </p>
+        <p>
+          The problem is that the guidance available to SMBs on AI in finance is almost entirely produced by vendors with
+          tools to sell, or by enterprise-focused advisors serving Fortune 500 clients. Independent, practitioner-led,
+          vendor-neutral guidance is essentially absent.
+        </p>
+        <p>
+          This practice exists to provide it. The content is free. The advisory is priced for the SMB reality, not the
+          enterprise budget.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core beliefs -->
+  <section class="py-20 px-4 sm:px-6 bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Three beliefs that shape every engagement</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {beliefs.map(({ icon, title, body }) => (
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+            <div class="text-3xl mb-4" aria-hidden="true">{icon}</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">{title}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Maturity model teaser -->
+  <section class="py-16 px-4 sm:px-6 bg-white border-y border-slate-100">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-col sm:flex-row gap-6 items-start">
+        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-xl" aria-hidden="true">
+          📊
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">
+            The AI FP&amp;A Maturity Model for SMBs
+          </h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            I built the first AI FP&A maturity model designed specifically for companies under $100M in revenue.
+            Six levels, each with documented prerequisites, realistic ROI profiles, and honest risk assessments.
+            No enterprise assumptions. No vendor bias.
+          </p>
+          <a href="/blog/ai-fpa-maturity-model" class="text-blue-600 font-medium text-sm hover:underline">
+            Read the maturity model →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contrarian positions -->
+  <section class="py-20 px-4 sm:px-6 bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">What makes this different</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto">
+          Six positions on AI in finance that the vendor community will not say — each backed by evidence.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {contrarian.map(({ claim, evidence }) => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <p class="font-semibold text-slate-900 mb-3 leading-snug">"{claim}"</p>
+            <p class="text-sm text-slate-500 leading-relaxed">{evidence}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Work with someone who will tell you the truth."
+    subtext="Independent. Vendor-neutral. Built on practitioner experience, not vendor demos. Start with a Readiness Audit."
+    ctaLabel="View Services"
+    ctaHref="/services"
+  />
+</BaseLayout>

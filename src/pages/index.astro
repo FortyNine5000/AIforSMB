@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const stats = [
+  {
+    value: '59% vs 12%',
+    label: 'Enterprise AI adoption vs. SMBs under 50 employees',
+    source: 'OECD / Gartner 2025',
+  },
+  {
+    value: '80%',
+    label: 'of AI finance projects fail to reach production',
+    source: 'FinTellect AI / RAND',
+  },
+  {
+    value: '$15–20B',
+    label: 'addressable market for AI-enabled FP&A services',
+    source: 'MarketsandMarkets',
+  },
+];
+
+const problems = [
+  {
+    icon: '📊',
+    title: 'The Tool Gap',
+    body: 'Enterprise AI FP&A tools cost $15,000–$100,000+ per year. QuickBooks costs $17/month. There is no credible, affordable AI-native option for companies under $10M in revenue — and no independent guide to the tools that do exist.',
+  },
+  {
+    icon: '🗂️',
+    title: 'The Knowledge Gap',
+    body: 'Every "Top 10 AI FP&A Tools" article is written by a vendor with a product to sell. Every Big 4 AI-in-finance report targets Fortune 500. Independent, practitioner-led, vendor-neutral guidance for SMBs simply does not exist.',
+  },
+  {
+    icon: '🧩',
+    title: 'The Advisory Gap',
+    body: 'Fractional CFOs understand finance but not AI. AI consultants understand models but not FP&A. The intersection — someone who can bridge AI capability to financial strategy for a $20M company — is essentially vacant.',
+  },
+];
+
+const services = [
+  {
+    icon: '🔍',
+    title: 'Readiness Audit',
+    scope: 'Assess your current stack, data quality, and AI readiness. Delivers a scored gap analysis and prioritized roadmap.',
+    duration: '1–2 weeks',
+    price: '$2,500–$10K',
+    purpose: 'The right starting point. Identifies exactly what to fix before investing in any tool.',
+  },
+  {
+    icon: '⚙️',
+    title: 'Build',
+    scope: 'Tool selection, configuration, workflow design, and dashboard creation tailored to your finance function.',
+    duration: '6–12 weeks',
+    price: '$25K–$75K',
+    purpose: 'Core implementation. Each engagement generates real case study data.',
+    highlight: true,
+  },
+  {
+    icon: '🔄',
+    title: 'Embed',
+    scope: 'Monthly retainer for model tuning, team training, and ongoing optimization as your business evolves.',
+    duration: '3–12 months',
+    price: '$5K–$15K/mo',
+    purpose: 'Recurring partnership. Deepens the relationship and ROI over time.',
+  },
+  {
+    icon: '🧭',
+    title: 'Fractional AI-FP&A Lead',
+    scope: 'Strategic leadership plus hands-on execution, 10–20 hours per week, as your embedded AI finance partner.',
+    duration: '6–12+ months',
+    price: '$8K–$20K/mo',
+    purpose: 'Highest-value engagement. For companies ready to fully transform their finance function.',
+  },
+];
+
+const pillars = [
+  {
+    icon: '🏗️',
+    title: 'AI-Ready Finance Function',
+    description: 'What SMBs actually need before buying any AI tool. Data infrastructure, chart of accounts, process documentation.',
+    href: '/blog?pillar=AI-Ready+Finance+Function',
+    color: 'border-blue-200 hover:border-blue-400',
+  },
+  {
+    icon: '🔬',
+    title: 'AI FP&A Tools — Unbiased',
+    description: 'Independent, practitioner-tested tool comparisons. The only reviews not written by a vendor.',
+    href: '/blog?pillar=AI+FP%26A+Tools+%E2%80%94+Unbiased',
+    color: 'border-violet-200 hover:border-violet-400',
+  },
+  {
+    icon: '📋',
+    title: 'SMB CFO Playbook',
+    description: 'Step-by-step implementation guides for first-time CFOs and fractional CFOs modernizing finance with AI.',
+    href: '/blog?pillar=SMB+CFO+Playbook',
+    color: 'border-emerald-200 hover:border-emerald-400',
+  },
+  {
+    icon: '📈',
+    title: 'Finance AI ROI',
+    description: 'Evidence over hype. Quantified benchmarks, failure rates, and realistic ROI projections for companies under $50M.',
+    href: '/blog?pillar=Finance+AI+ROI',
+    color: 'border-amber-200 hover:border-amber-400',
+  },
+  {
+    icon: '🛡️',
+    title: 'AI Governance',
+    description: 'EU AI Act, data privacy, and compliance frameworks translated into SMB-actionable guidance.',
+    href: '/blog?pillar=AI+Governance',
+    color: 'border-slate-200 hover:border-slate-400',
+  },
+];
+---
+
+<BaseLayout
+  title="The AI CFO"
+  description="Vendor-neutral AI + FP&A advisory for SMBs. The first independent, practitioner-led guide to AI-powered financial planning for companies with $1M–$100M in revenue."
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-slate-900 to-slate-800 text-white pt-20 pb-24 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-300 text-xs font-semibold tracking-wide mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+        Vendor-neutral · Practitioner-led · Evidence over hype
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight mb-6">
+        AI-Powered FP&amp;A<br class="hidden sm:block" />
+        <span class="text-blue-400">Built for SMBs</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+        Enterprise AI adoption in finance has hit 59%. Fewer than 12% of small businesses use AI in any function.
+        The gap between enterprise sophistication and SMB reality is where opportunity lives — and where most advice ends.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/services#audit"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 text-white font-semibold text-base hover:bg-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+        >
+          Get a Readiness Audit
+        </a>
+        <a
+          href="/blog"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors border border-white/20"
+        >
+          Read the Research →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat strip -->
+  <section class="bg-slate-800 border-t border-slate-700 py-10 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+      {stats.map(({ value, label, source }) => (
+        <div>
+          <div class="text-3xl sm:text-4xl font-bold text-blue-400 mb-2">{value}</div>
+          <p class="text-sm text-slate-300 leading-snug mb-1">{label}</p>
+          <p class="text-xs text-slate-500">{source}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Problem section -->
+  <section class="py-20 px-4 sm:px-6 bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Three gaps. One opportunity.</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          The SMB AI finance market has a structural problem that no vendor, Big 4 firm, or enterprise advisor is solving.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {problems.map(({ icon, title, body }) => (
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+            <div class="text-3xl mb-4" aria-hidden="true">{icon}</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">{title}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services preview -->
+  <section class="py-20 px-4 sm:px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">How we work together</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          A structured engagement ladder from initial diagnostic to embedded strategic partnership.
+          Every step is designed to generate measurable ROI before the next begins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {services.map((s) => (
+          <ServiceCard {...s} />
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/services" class="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+          View all services and pricing →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credibility -->
+  <section class="py-16 px-4 sm:px-6 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6">Why this matters</p>
+      <blockquote class="text-xl sm:text-2xl font-medium text-slate-800 leading-relaxed mb-6">
+        "Finance professionals who learn AI have a structural advantage over AI professionals who learn finance.
+        Domain expertise is harder to fake."
+      </blockquote>
+      <p class="text-slate-500 text-sm">
+        Built on 12+ years of senior strategic finance experience — advising, building, and operating finance functions
+        across high-growth companies. Vendor-neutral by design.
+      </p>
+      <a href="/about" class="mt-6 inline-flex items-center text-blue-600 text-sm font-medium hover:underline">
+        About the practice →
+      </a>
+    </div>
+  </section>
+
+  <!-- Content pillars -->
+  <section class="py-20 px-4 sm:px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Research and resources</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          Five content pillars covering every dimension of AI adoption in SMB finance.
+          Evidence-based. Practitioner-written. No vendor sponsorship.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {pillars.map(({ icon, title, description, href, color }) => (
+          <a
+            href={href}
+            class={`group bg-white rounded-2xl border-2 p-6 transition-all hover:shadow-md ${color}`}
+          >
+            <div class="text-2xl mb-3" aria-hidden="true">{icon}</div>
+            <h3 class="font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">{title}</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">{description}</p>
+          </a>
+        ))}
+        <!-- Latest posts link -->
+        <a
+          href="/blog"
+          class="group bg-slate-900 rounded-2xl border-2 border-slate-800 p-6 flex flex-col justify-between transition-all hover:bg-slate-800"
+        >
+          <div>
+            <div class="text-2xl mb-3" aria-hidden="true">📚</div>
+            <h3 class="font-bold text-white mb-2">All Posts</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Browse every article, guide, and research piece in one place.</p>
+          </div>
+          <span class="mt-4 text-blue-400 text-sm font-medium group-hover:text-blue-300">Browse all →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest posts -->
+  {posts.length > 0 && (
+    <section class="py-20 px-4 sm:px-6 bg-slate-50">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-10">
+          <h2 class="text-2xl font-bold text-slate-900">Latest from the blog</h2>
+          <a href="/blog" class="text-blue-600 text-sm font-medium hover:underline">All posts →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {posts.map((post) => (
+            <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-4 hover:border-blue-200 hover:shadow-md transition-all group">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                {post.data.pillar}
+              </span>
+              <h3 class="font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
+                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+              </h3>
+              <p class="text-sm text-slate-500 line-clamp-2 flex-1">{post.data.description}</p>
+              <a href={`/blog/${post.slug}`} class="text-sm font-medium text-blue-600 hover:text-blue-700">
+                Read →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABanner />
+</BaseLayout>
